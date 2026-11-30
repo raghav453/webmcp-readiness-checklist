@@ -1,8 +1,19 @@
 # WebMCP readiness checklist
 
-Use this WebMCP readiness checklist to decide whether a specific website action is ready for a controlled browser-agent pilot. It serves developers, website owners and reviewers who need evidence beyond an accessible button or a successful crawl. The repository provides release gates, an action inventory, a worked contract, a verification procedure and a local evidence-review script. It does not assign an SEO score or certify browser support.
+Review one website action, record missing evidence and export a team assessment. Start with the browser worksheet; use the CLI when you want to keep reviews in your repository.
 
-Start with one read-only action. Separate what the public page reveals from what registration, execution, authorization and user confirmation tests demonstrate. An action can be well designed and still not be verified in a compatible browser.
+**[Open the readiness worksheet](https://raghav453.github.io/webmcp-readiness-checklist/)** · [Full checklist](CHECKLIST.md) · [Download action inventory](examples/action-inventory.csv)
+
+[![WebMCP readiness evidence worksheet](preview.png)](https://raghav453.github.io/webmcp-readiness-checklist/)
+
+## Get a useful result in two minutes
+
+1. Open the worksheet and choose **Load incomplete example**.
+2. Select **Show missing evidence**: registration, execution, lifecycle and security remain unresolved.
+3. Record your tested browser, API/library revision and evidence references.
+4. Download the JSON. Review it locally with `node examples/review-evidence.mjs webmcp-assessment.json`.
+
+A recording shim establishes registration, not execution. The worksheet and CLI check evidence completeness; they cannot verify its truth or approve a release.
 
 ## Start an assessment
 
@@ -25,7 +36,7 @@ There is no percentage score that can compensate for missing authorization or fa
 
 ## Current API and browser requirements
 
-Reviewed 19 November 2026 against the [13 November WebMCP draft](https://webmachinelearning.github.io/webmcp/). This community-group draft is experimental and is not a W3C Standard. Its JavaScript surface is `document.modelContext`, asynchronous `registerTool`, and registration cleanup through an AbortSignal. Chrome implementations and older examples may use another API revision. Record the actual browser, flags or trial, and observed API before assessing compatibility. A polyfill test does not prove browser-agent interoperability.
+Reviewed 30 November 2026 against the [current WebMCP draft](https://webmachinelearning.github.io/webmcp/). This community-group draft is experimental and is not a W3C Standard. Its JavaScript surface is `document.modelContext`, asynchronous `registerTool`, and registration cleanup through an AbortSignal. Chrome implementations and older examples may use another API revision. Record the actual browser, flags or trial, and observed API before assessing compatibility. A polyfill test does not prove browser-agent interoperability.
 
 The draft interface requires a secure context. Test on HTTPS or a supported trustworthy localhost origin. Chrome's current guide describes an origin trial from Chrome 149 and a local WebMCP testing flag; neither implies availability in every browser or agent. Use the actual runtime instructions in the linked guide.
 

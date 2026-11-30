@@ -1,0 +1,4 @@
+# Project-local reference. Crawlers apply robots.txt at the host root.
+User-agent: *
+Allow: /
+Sitemap: https://raghav453.github.io/webmcp-readiness-checklist/sitemap.xml

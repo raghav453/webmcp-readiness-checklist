@@ -1,0 +1,8 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {reviewAssessment,gateNames} from '../assessment.mjs';
+const complete=()=>({action:'public_search',environment:{browser:'Recorded browser build',apiRevision:'polyfill 0.2.0 fixture',mode:'polyfill'},gates:Object.fromEntries(gateNames.map(name=>[name,{status:'pass',evidence:'test-fixture/result.json'}]))});
+test('Evidence omissions block review even when other gates pass',()=>{const r=complete();r.gates.execution.evidence='';assert.ok(reviewAssessment(r).blockers.includes('execution: missing evidence reference'));});
+test('Failed access cannot be compensated by completed other gates',()=>{const r=complete();r.gates.authorization.status='fail';assert.equal(reviewAssessment(r).decision,'blocked');});
+test('Not-applicable gates need a reason',()=>{const r=complete();r.gates.confirmation={status:'not applicable'};assert.ok(reviewAssessment(r).blockers.length);r.gates.confirmation.reason='Read-only fixture';assert.equal(reviewAssessment(r).decision,'ready for human review');});
+test('Recording-shim evidence is not invocation evidence',()=>{const r=complete();r.environment.mode='recording shim';assert.equal(reviewAssessment(r).decision,'blocked');});
+test('Missing action or API version prevents a complete review',()=>{for(const key of ['action','apiRevision']){const r=complete();if(key==='action')r.action='';else r.environment.apiRevision='';assert.equal(reviewAssessment(r).decision,'blocked');}});
+test('Complete evidence is bounded to human review, never approval',()=>{const r=reviewAssessment(complete());assert.equal(r.decision,'ready for human review');assert.match(r.limitation,/not truth/);});
