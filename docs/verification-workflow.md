@@ -8,13 +8,13 @@ Capture commit, browser/version, OS, secure origin, enabled flag or trial, agent
 
 ## 2. Check API and registration
 
-For the 13 November draft, inspect document.modelContext and its registerTool/getTools/executeTool methods. Await the registration promise. Record a rejection as a failure with a sanitized message. Use supported inspection tools from the Chrome guide for Chrome's actual implementation; do not assume draft console commands apply to an older runtime.
+For the 29 November draft, inspect document.modelContext and its registerTool/getTools/executeTool (plus optional waitForToolsUntil) methods. Await the registration promise. Record a rejection as a failure with a sanitized message. Use supported inspection tools from the Chrome guide for Chrome's actual implementation; do not assume draft console commands apply to an older runtime.
 
 Discover the tool in the relevant origin/window and compare its name, description and schema with the intended contract. A handler stored in an application array or a unit-test mock is not browser registration evidence. The presence of a form attribute is not discovery evidence.
 
 ## 3. Exercise the tool interface
 
-For a draft-compatible runtime, await getTools(), select the discovered RegisteredTool by name and expected origin, then pass that object and a valid input to executeTool(). Record the returned string and decode it only if the handler's documented serialization supports that format. Compare stable fields with an independently known fixture or server outcome.
+For a draft-compatible runtime, await getTools(), select the discovered Tool object by name and expected origin, then pass that object and a valid input to executeTool(). Record the returned string and decode it only if the handler's documented serialization supports that format. Compare stable fields with an independently known fixture or server outcome.
 
 Run the same query through the manual UI and check parity, but record it as a separate execution path. For each run retain tool name, caller path, input fixture identifier, expected outcome, actual outcome and timestamp. Do not retain real personal input.
 
